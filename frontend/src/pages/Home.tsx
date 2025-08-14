@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 import FoodCard from '../components/FoodCard';
 import CategoryFilter from '../components/CategoryFilter';
 import { Food } from '../components/FoodCard';
-import { getFoods, initializeFoods } from '../utils/mockData';
+import { getFoods, initializeFoods } from './utils/mockData';
 
 const Home: React.FC = () => {
   const [foods, setFoods] = useState<Food[]>([]);
@@ -42,7 +42,7 @@ const Home: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white py-20">
+      <div className="bg-[#A60A3D] text-white py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl font-bold mb-6 animate-fade-in">
             Delicious Food Delivered
@@ -81,7 +81,7 @@ const Home: React.FC = () => {
               <div
                 key={food.id}
                 className="animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                style={{ animationDelay: `₹{index * 0.1}s` }}
               >
                 <FoodCard food={food} />
               </div>

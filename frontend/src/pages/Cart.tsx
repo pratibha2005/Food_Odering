@@ -4,7 +4,7 @@ import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import CartItem from '../components/CartItem';
 import { ShoppingBag, ArrowRight, Trash2 } from 'lucide-react';
-import { addOrder } from '../utils/mockData';
+import { addOrder } from './utils/mockData';
 
 const Cart: React.FC = () => {
   const { items, clearCart, totalPrice } = useCart();
@@ -42,7 +42,7 @@ const Cart: React.FC = () => {
             <p className="text-gray-600 mb-8">Add some delicious food items to get started!</p>
             <button
               onClick={() => navigate('/')}
-              className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-8 py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transition-all duration-200 transform hover:scale-105"
+              className="bg-gradient-[#A60A3D] text-white px-8 py-3 rounded-lg font-semibold hover: hover:to-red-600 transition-all duration-200 transform hover:scale-105"
             >
               Browse Menu
             </button>
@@ -84,7 +84,7 @@ const Cart: React.FC = () => {
                       {item.name} × {item.quantity}
                     </span>
                     <span className="font-semibold">
-                      ${(item.price * item.quantity).toFixed(2)}
+                       ₹ {(item.price * item.quantity).toFixed(2)}
                     </span>
                   </div>
                 ))}
@@ -93,7 +93,7 @@ const Cart: React.FC = () => {
               <div className="border-t pt-4 mb-6">
                 <div className="flex justify-between items-center">
                   <span className="text-lg font-bold text-gray-800">Total</span>
-                  <span className="text-2xl font-bold text-orange-500">
+                  <span className="text-2xl font-bold text-red">
                     ${totalPrice.toFixed(2)}
                   </span>
                 </div>
@@ -101,7 +101,7 @@ const Cart: React.FC = () => {
 
               <button
                 onClick={handleCheckout}
-                className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-6 rounded-lg font-semibold flex items-center justify-center space-x-2 hover:from-orange-600 hover:to-red-600 transition-all duration-200 transform hover:scale-105 shadow-lg"
+                className="w-full bg-gradient-[#A60A3D] text-white py-3 px-6 rounded-lg font-semibold flex items-center justify-center space-x-2 hover:hover:to-red-600 transition-all duration-200 transform hover:scale-105 shadow-lg"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="w-5 h-5" />

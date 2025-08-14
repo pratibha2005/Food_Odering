@@ -53,10 +53,11 @@ const FoodCard: React.FC<FoodCardProps> = ({ food }) => {
         
         <div className="p-4">
           <div className="flex justify-between items-start mb-2">
-            <h3 className="text-lg font-bold text-gray-800 group-hover:text-orange-500 transition-colors duration-200">
+            <h3 className="text-lg font-bold text-gray-800 group-hover:text-red-800 transition-colors duration-200">
               {food.name}
             </h3>
-            <span className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-2 py-1 rounded-full text-xs font-semibold">
+            {/* Cherry Wine category badge */}
+            <span className="bg-[#A60A3D] text-white px-2 py-1 rounded-full text-xs font-semibold">
               {food.category}
             </span>
           </div>
@@ -67,13 +68,14 @@ const FoodCard: React.FC<FoodCardProps> = ({ food }) => {
           
           <div className="flex justify-between items-center">
             <span className="text-2xl font-bold text-gray-800">
-              ${food.price}
+             ₹{Math.round(food.price * 10)}
+
             </span>
             
             {isAuthenticated && !isAdmin && (
               <button
                 onClick={handleAddToCart}
-                className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:from-orange-600 hover:to-red-600 transition-all duration-200 transform hover:scale-105 shadow-lg"
+                className="bg-[#A60A3D] text-red px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-[#8B0632] transition-all duration-200 transform hover:scale-105 shadow-lg"
               >
                 <ShoppingCart className="w-4 h-4" />
                 <span className="text-sm font-medium">Add to Cart</span>

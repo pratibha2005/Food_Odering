@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Edit, Trash2, Users, ShoppingBag, DollarSign, TrendingUp } from 'lucide-react';
 import { Food } from '../components/FoodCard';
-import { Order, getFoods, deleteFood, getOrders, updateOrderStatus } from '../utils/mockData';
+import { Order, getFoods, deleteFood, getOrders, updateOrderStatus } from "./utils/mockData";
+
 
 const AdminDashboard: React.FC = () => {
   const [foods, setFoods] = useState<Food[]>([]);
@@ -38,11 +39,11 @@ const AdminDashboard: React.FC = () => {
       case 'confirmed':
         return 'bg-blue-100 text-blue-800';
       case 'preparing':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-[#A60A3D] text-[#A60A3D';
       case 'ready':
         return 'bg-purple-100 text-purple-800';
       case 'delivered':
-        return 'bg-green-100 text-green-800';
+        return 'bg-[#A60A3D] text-[#A60A3D]';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -58,20 +59,20 @@ const AdminDashboard: React.FC = () => {
           <div className="flex space-x-1 bg-white p-1 rounded-lg shadow-sm">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`px-4 py-2 rounded-md font-medium transition-colors duration-200 ${
+              className={`px-4 py-2 rounded-md font-medium transition-colors duration-200  ₹ {
                 activeTab === 'overview'
-                  ? 'bg-orange-500 text-white'
-                  : 'text-gray-700 hover:text-orange-500'
+                  ? 'bg-[#A60A3D] text-white'
+                  : 'text-gray-700 hover:text-[#A60A3D]'
               }`}
             >
               Overview
             </button>
             <button
               onClick={() => setActiveTab('foods')}
-              className={`px-4 py-2 rounded-md font-medium transition-colors duration-200 ${
+              className={`px-4 py-2 rounded-md font-medium transition-colors duration-200  ₹ {
                 activeTab === 'foods'
-                  ? 'bg-orange-500 text-white'
-                  : 'text-gray-700 hover:text-orange-500'
+                  ? 'bg-[#A60A3D] text-white'
+                  : 'text-gray-700 hover:text-[#A60A3D]'
               }`}
             >
               Food Management
@@ -80,8 +81,8 @@ const AdminDashboard: React.FC = () => {
               onClick={() => setActiveTab('orders')}
               className={`px-4 py-2 rounded-md font-medium transition-colors duration-200 ${
                 activeTab === 'orders'
-                  ? 'bg-orange-500 text-white'
-                  : 'text-gray-700 hover:text-orange-500'
+                  ? 'bg-[#A60A3D] text-white'
+                  : 'text-gray-700 hover:text-[#A60A3D'
               }`}
             >
               Order Management
@@ -96,12 +97,12 @@ const AdminDashboard: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="bg-white p-6 rounded-xl shadow-lg">
                 <div className="flex items-center">
-                  <div className="p-2 bg-green-100 rounded-lg">
-                    <DollarSign className="w-6 h-6 text-green-600" />
+                  <div className="p-2 bg-[#A60A3D] rounded-lg">
+                    <DollarSign className="w-6 h-6 text-[#A60A3D]" />
                   </div>
                   <div className="ml-4">
                     <p className="text-sm text-gray-600">Total Revenue</p>
-                    <p className="text-2xl font-bold text-gray-800">${totalRevenue.toFixed(2)}</p>
+                    <p className="text-2xl font-bold text-gray-800"> ₹ {totalRevenue.toFixed(2)}</p>
                   </div>
                 </div>
               </div>
@@ -132,8 +133,8 @@ const AdminDashboard: React.FC = () => {
 
               <div className="bg-white p-6 rounded-xl shadow-lg">
                 <div className="flex items-center">
-                  <div className="p-2 bg-orange-100 rounded-lg">
-                    <TrendingUp className="w-6 h-6 text-orange-600" />
+                  <div className="p-2 bg-[#A60A3D] rounded-lg">
+                    <TrendingUp className="w-6 h-6 text-[#A60A3D" />
                   </div>
                   <div className="ml-4">
                     <p className="text-sm text-gray-600">Food Items</p>
@@ -162,9 +163,9 @@ const AdminDashboard: React.FC = () => {
                       <tr key={order.id} className="bg-white border-b hover:bg-gray-50">
                         <td className="px-6 py-4 font-medium">#{order.id}</td>
                         <td className="px-6 py-4">{order.customerName}</td>
-                        <td className="px-6 py-4 font-semibold">${order.totalPrice.toFixed(2)}</td>
+                        <td className="px-6 py-4 font-semibold"> ₹ {order.totalPrice.toFixed(2)}</td>
                         <td className="px-6 py-4">
-                          <span className={`px-2 py-1 rounded-full text-xs font-medium capitalize ${getStatusColor(order.status)}`}>
+                          <span className={`px-2 py-1 rounded-full text-xs font-medium capitalize  ₹ {getStatusColor(order.status)}`}>
                             {order.status}
                           </span>
                         </td>
@@ -187,7 +188,7 @@ const AdminDashboard: React.FC = () => {
               <h2 className="text-2xl font-bold text-gray-800">Food Management</h2>
               <Link
                 to="/admin/add-food"
-                className="bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-lg flex items-center space-x-2 hover:from-orange-600 hover:to-red-600 transition-all duration-200 transform hover:scale-105 shadow-lg"
+                className="bg-gradient-[#A60A3D] text-red px-6 py-3 rounded-lg flex items-center space-x-2 hover:[#A60A3D] transition-all duration-200 transform hover:scale-105 shadow-lg"
               >
                 <Plus className="w-5 h-5" />
                 <span>Add New Food</span>
@@ -219,11 +220,11 @@ const AdminDashboard: React.FC = () => {
                         </td>
                         <td className="px-6 py-4 font-medium text-gray-900">{food.name}</td>
                         <td className="px-6 py-4">
-                          <span className="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">
+                          <span className="bg-[#A60A3D] text-white px-2 py-1 rounded-full text-xs font-medium">
                             {food.category}
                           </span>
                         </td>
-                        <td className="px-6 py-4 font-semibold">${food.price}</td>
+                        <td className="px-6 py-4 font-semibold"> ₹ {food.price}</td>
                         <td className="px-6 py-4">{food.rating}</td>
                         <td className="px-6 py-4">
                           <div className="flex space-x-2">
@@ -275,8 +276,8 @@ const AdminDashboard: React.FC = () => {
                       </p>
                     </div>
                     <div className="text-right">
-                      <div className="text-xl font-bold text-orange-500 mb-2">
-                        ${order.totalPrice.toFixed(2)}
+                      <div className="text-xl font-bold text-[#A60A3D] mb-2">
+                         ₹ {order.totalPrice.toFixed(2)}
                       </div>
                       <select
                         value={order.status}
@@ -301,7 +302,7 @@ const AdminDashboard: React.FC = () => {
                             {item.name} × {item.quantity}
                           </span>
                           <span className="font-semibold">
-                            ${(item.price * item.quantity).toFixed(2)}
+                             ₹ {(item.price * item.quantity).toFixed(2)}
                           </span>
                         </div>
                       ))}

@@ -42,11 +42,11 @@ const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-red-50 to-red-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="bg-white p-8 rounded-2xl shadow-xl">
           <div className="text-center mb-8">
-            <div className="bg-gradient-to-r from-orange-500 to-red-500 p-3 rounded-full w-16 h-16 mx-auto mb-4">
+            <div className="bg-gradient-to-r from-red-800 to-red-500 p-3 rounded-full w-16 h-16 mx-auto mb-4">
               <span className="text-white font-bold text-2xl">🍕</span>
             </div>
             <h2 className="text-3xl font-bold text-gray-900">Welcome Back</h2>
@@ -73,7 +73,7 @@ const Login: React.FC = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-800 focus:border-red-800 transition-colors duration-200"
                   placeholder="Enter your email"
                 />
               </div>
@@ -92,7 +92,7 @@ const Login: React.FC = () => {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-800 focus:border-red-500 transition-colors duration-200"
                   placeholder="Enter your password"
                 />
                 <button
@@ -108,7 +108,7 @@ const Login: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              className="w-full bg-gradient-to-r from-red-800 to-red-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-red-800 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
               {loading ? 'Signing In...' : 'Sign In'}
             </button>
@@ -119,7 +119,7 @@ const Login: React.FC = () => {
               Don't have an account?{' '}
               <Link
                 to="/signup"
-                className="text-orange-500 hover:text-orange-600 font-medium transition-colors duration-200"
+                className="text-red-800 hover:text-red-600 font-medium transition-colors duration-200"
               >
                 Sign Up
               </Link>

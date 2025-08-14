@@ -1,10 +1,10 @@
-import { Food } from '../components/FoodCard';
+import { Food } from '../../components/FoodCard';
 
 export const mockFoods: Food[] = [
   {
     id: '1',
     name: 'Margherita Pizza',
-    price: 14.99,
+    price: 12 ,
     image: 'https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'Pizza',
     description: 'Fresh mozzarella, tomato sauce, and basil on a crispy crust',
@@ -12,17 +12,17 @@ export const mockFoods: Food[] = [
   },
   {
     id: '2',
-    name: 'Chicken Burger',
-    price: 12.99,
+    name: 'Burger',
+    price: 10,
     image: 'https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'Burgers',
-    description: 'Grilled chicken breast with lettuce, tomato, and special sauce',
+    description: 'Grilled  breast with lettuce, tomato, and special sauce',
     rating: 4.6,
   },
   {
     id: '3',
     name: 'Caesar Salad',
-    price: 9.99,
+    price: 99,
     image: 'https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'Salads',
     description: 'Crisp romaine lettuce with parmesan cheese and croutons',
@@ -31,7 +31,7 @@ export const mockFoods: Food[] = [
   {
     id: '4',
     name: 'Spaghetti Carbonara',
-    price: 16.99,
+    price: 6,
     image: 'https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'Pasta',
     description: 'Creamy pasta with bacon, eggs, and parmesan cheese',
@@ -40,7 +40,7 @@ export const mockFoods: Food[] = [
   {
     id: '5',
     name: 'Fish Tacos',
-    price: 13.99,
+    price:15,
     image: 'https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'Mexican',
     description: 'Grilled fish with cabbage slaw and chipotle mayo in corn tortillas',
@@ -49,7 +49,7 @@ export const mockFoods: Food[] = [
   {
     id: '6',
     name: 'Chocolate Brownie',
-    price: 7.99,
+    price: 30,
     image: 'https://images.pexels.com/photos/45202/brownie-dessert-cake-sweet-45202.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'Desserts',
     description: 'Rich chocolate brownie served with vanilla ice cream',
@@ -57,17 +57,17 @@ export const mockFoods: Food[] = [
   },
   {
     id: '7',
-    name: 'BBQ Ribs',
-    price: 22.99,
+    name: 'Fish',
+    price: 22,
     image: 'https://images.pexels.com/photos/323682/pexels-photo-323682.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'BBQ',
-    description: 'Tender pork ribs with homemade BBQ sauce',
+    description: 'Tender with homemade BBQ sauce',
     rating: 4.8,
   },
   {
     id: '8',
     name: 'Veggie Wrap',
-    price: 10.99,
+    price: 5,
     image: 'https://images.pexels.com/photos/1095550/pexels-photo-1095550.jpeg?auto=compress&cs=tinysrgb&w=400',
     category: 'Healthy',
     description: 'Fresh vegetables with hummus in a spinach tortilla',

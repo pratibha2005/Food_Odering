@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { Eye, EyeOff, Mail, Lock, User, UserCheck } from 'lucide-react';
 
+
+
 const Signup: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -57,11 +59,11 @@ const Signup: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br [#A60A3D] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
         <div className="bg-white p-8 rounded-2xl shadow-xl">
           <div className="text-center mb-8">
-            <div className="bg-gradient-to-r from-orange-500 to-red-500 p-3 rounded-full w-16 h-16 mx-auto mb-4">
+            <div className="bg-gradient-to-r [#A60A3D] p-3 rounded-full w-16 h-16 mx-auto mb-4">
               <span className="text-white font-bold text-2xl">🍕</span>
             </div>
             <h2 className="text-3xl font-bold text-gray-900">Create Account</h2>
@@ -88,7 +90,7 @@ const Signup: React.FC = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200"
                   placeholder="Enter your full name"
                 />
               </div>
@@ -107,7 +109,7 @@ const Signup: React.FC = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200"
                   placeholder="Enter your email"
                 />
               </div>
@@ -124,7 +126,7 @@ const Signup: React.FC = () => {
                   name="role"
                   value={formData.role}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200"
                 >
                   <option value="customer">Customer</option>
                   <option value="admin">Admin</option>
@@ -145,7 +147,7 @@ const Signup: React.FC = () => {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200"
                   placeholder="Create a password"
                 />
                 <button
@@ -171,7 +173,7 @@ const Signup: React.FC = () => {
                   required
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-colors duration-200"
                   placeholder="Confirm your password"
                 />
                 <button
@@ -187,7 +189,7 @@ const Signup: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              className="w-full bg-gradient-to-r from-red-700 to-red-500 text-white py-3 px-4 rounded-lg font-semibold hover:[#A60A3D] focus:outline-none focus:ring-2 focus:ring-red-700 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
               {loading ? 'Creating Account...' : 'Create Account'}
             </button>
@@ -198,7 +200,7 @@ const Signup: React.FC = () => {
               Already have an account?{' '}
               <Link
                 to="/login"
-                className="text-orange-500 hover:text-orange-600 font-medium transition-colors duration-200"
+                className="text-[#A60A3D] font-medium transition-colors duration-200"
               >
                 Sign In
               </Link>

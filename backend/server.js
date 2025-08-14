@@ -1,36 +1,35 @@
-// backend/server.js
-
-import express from 'express';
-import mongoose from 'mongoose';
-import cors from 'cors';
-import dotenv from 'dotenv';
-
-dotenv.config();  // Load .env file
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+require('dotenv').config();
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
-app.use(express.json());  
+app.use(express.json());
 
-const PORT = process.env.PORT || 5000;
-
-// Dummy Route
-app.get('/', (req, res) => {
-  res.send('API is running...');
-});
-
-// MongoDB Connection
+// MongoDB connection
 mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
-  useUnifiedTopology: true
+  useUnifiedTopology: true,
 })
-.then(() => {
-  console.log('✅ MongoDB connected successfully');
-  app.listen(PORT, () => {
-    console.log(`🚀 Server running on port ${PORT}`);
-  });
-})
-.catch((err) => {
-  console.error('❌ MongoDB connection error:', err);
+.then(() => console.log('MongoDB connected'))
+.catch((err) => console.log(err));
+
+// Routes
+const authRoutes = require('./routes/auth');
+const locationRoutes = require('./routes/location'); // <-- yaha import
+
+app.use('/api/auth', authRoutes);
+app.use('/api/location', locationRoutes); // <-- yaha connect
+
+// Test route
+app.get('/', (req, res) => {
+  res.send('Backend server is running');
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

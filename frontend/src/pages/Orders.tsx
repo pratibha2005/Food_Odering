@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Order, getOrders } from '../utils/mockData';
+import { Order, getOrders } from './utils/mockData';
 import { Clock, CheckCircle, Truck, Package } from 'lucide-react';
 
 const Orders: React.FC = () => {
@@ -22,11 +22,11 @@ const Orders: React.FC = () => {
       case 'confirmed':
         return <CheckCircle className="w-5 h-5 text-blue-500" />;
       case 'preparing':
-        return <Package className="w-5 h-5 text-orange-500" />;
+        return <Package className="w-5 h-5 text-red-800" />;
       case 'ready':
         return <Truck className="w-5 h-5 text-purple-500" />;
       case 'delivered':
-        return <CheckCircle className="w-5 h-5 text-green-500" />;
+        return <CheckCircle className="w-5 h-5 text-red-800" />;
       default:
         return <Clock className="w-5 h-5 text-gray-500" />;
     }
@@ -39,11 +39,11 @@ const Orders: React.FC = () => {
       case 'confirmed':
         return 'bg-blue-100 text-blue-800';
       case 'preparing':
-        return 'bg-orange-100 text-orange-800';
+        return 'bg-red-100 text-red-800';
       case 'ready':
         return 'bg-purple-100 text-purple-800';
       case 'delivered':
-        return 'bg-green-100 text-green-800';
+        return 'bg-red-100 text-red-800';
       default:
         return 'bg-gray-100 text-gray-800';
     }
@@ -104,7 +104,7 @@ const Orders: React.FC = () => {
                         {item.name} × {item.quantity}
                       </span>
                       <span className="font-semibold text-gray-800">
-                        ${(item.price * item.quantity).toFixed(2)}
+                        {/* {(item.price * item.quantity).toFixed(2)} */}
                       </span>
                     </div>
                   ))}
@@ -112,8 +112,8 @@ const Orders: React.FC = () => {
                 
                 <div className="flex justify-between items-center pt-2 border-t">
                   <span className="text-lg font-bold text-gray-800">Total</span>
-                  <span className="text-xl font-bold text-orange-500">
-                    ${order.totalPrice.toFixed(2)}
+                  <span className="text-xl font-bold text-red-800">
+
                   </span>
                 </div>
               </div>

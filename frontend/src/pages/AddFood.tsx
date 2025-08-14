@@ -1,8 +1,16 @@
+
+
+
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { ArrowLeft, Upload } from 'lucide-react';
-import { addFood } from '../utils/mockData';
+import { getFoods } from "./utils/mockData";
+
+const addFood = (food: any) => console.log(food);
+
+
+
 
 const AddFood: React.FC = () => {
   const navigate = useNavigate();
@@ -66,7 +74,7 @@ const AddFood: React.FC = () => {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
         <button
           onClick={() => navigate('/admin')}
-          className="flex items-center space-x-2 text-gray-600 hover:text-orange-500 transition-colors duration-200 mb-8"
+          className="flex items-center space-x-2 text-gray-600 hover:text-[#A60A3D] transition-colors duration-200 mb-8"
         >
           <ArrowLeft className="w-5 h-5" />
           <span>Back to Admin Dashboard</span>
@@ -88,14 +96,14 @@ const AddFood: React.FC = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A60A3D] focus:border-[#A60A3D] transition-colors duration-200"
                   placeholder="Enter food name"
                 />
               </div>
 
               <div>
                 <label htmlFor="price" className="block text-sm font-medium text-gray-700 mb-2">
-                  Price ($)
+                  Price (₹)
                 </label>
                 <input
                   type="number"
@@ -106,9 +114,10 @@ const AddFood: React.FC = () => {
                   min="0"
                   value={formData.price}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A60A3D] focus:border-[#A60A3D] transition-colors duration-200"
                   placeholder="0.00"
                 />
+
               </div>
             </div>
 
@@ -123,7 +132,7 @@ const AddFood: React.FC = () => {
                   required
                   value={formData.category}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A60A3D] focus:border-[#A60A3D] transition-colors duration-200"
                 >
                   <option value="">Select Category</option>
                   {categories.map((category) => (
@@ -148,7 +157,7 @@ const AddFood: React.FC = () => {
                   max="5"
                   value={formData.rating}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A60A3D] focus:border-[#A60A3D] transition-colors duration-200"
                   placeholder="4.0"
                 />
               </div>
@@ -166,7 +175,7 @@ const AddFood: React.FC = () => {
                   name="image"
                   value={formData.image}
                   onChange={handleChange}
-                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200"
+                  className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A60A3D] focus:border-[#A60A3D] transition-colors duration-200"
                   placeholder="Enter image URL (or leave empty for random image)"
                 />
               </div>
@@ -183,7 +192,7 @@ const AddFood: React.FC = () => {
                 rows={4}
                 value={formData.description}
                 onChange={handleChange}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-colors duration-200 resize-none"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#A60A3D] focus:border-[#A60A3D] transition-colors duration-200 resize-none"
                 placeholder="Enter food description"
               />
             </div>
@@ -212,7 +221,7 @@ const AddFood: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white px-6 py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                className="flex-1 bg-[#A60A3D] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#8C0833] focus:outline-none focus:ring-2 focus:ring-[#A60A3D] focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {loading ? 'Adding...' : 'Add Food Item'}
               </button>
